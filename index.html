@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Армянский лаваш — заказ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf4e9;color:#392719;font:16px/1.5 system-ui,sans-serif}a{color:inherit}header,main,footer{max-width:1120px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;font-size:23px}nav{display:flex;gap:16px}nav a{text-decoration:none}.hero{background:linear-gradient(125deg,#382316,#70451f);color:#fff3dc;border-radius:26px;padding:clamp(24px,6vw,64px);position:relative;overflow:hidden}.eyebrow{color:#eac481;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px}h1{font-size:clamp(38px,7vw,76px);line-height:1.04;margin:14px 0}h2{font-size:clamp(26px,4vw,38px);line-height:1.15}button,.btn{border:0;border-radius:14px;background:#d6a54e;color:#302014;font:inherit;font-weight:750;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.btn:hover{filter:brightness(.94)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a36921;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card,.panel{background:#fffaf2;border:1px solid #e8d8bf;border-radius:22px;overflow:hidden}.panel,.body{padding:22px}.photo{height:190px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#efd8a4,#c48d44);overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.bread{width:145px;height:110px;background:repeating-radial-gradient(ellipse at 30% 40%,#ba7335 0 2px,#e6ad61 3px 8px,#f5ca83 10px 18px);box-shadow:0 12px 0 #b87936,0 17px 18px #81532166;border:3px solid #d59a50}.round{border-radius:50%}.square{border-radius:12px;transform:rotate(-8deg)}h3{margin:0;font-size:23px}.muted{color:#735c46}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.price{font-size:25px;font-weight:800}.stepper{display:flex;align-items:center;gap:12px}.stepper button{width:42px;height:42px;padding:0;font-size:24px}.stepper output{min-width:24px;text-align:center;font-weight:700}.section{margin-top:32px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.notice{padding:14px;background:#fff0cd;border-radius:12px;color:#68430e;margin:14px 0;font-weight:650}.ok{background:#e2efd9;color:#315327}label{display:block;font-weight:650;margin:12px 0 5px}input,textarea{width:100%;border:1px solid #d9c6a9;border-radius:12px;background:#fffdf8;padding:12px;font:inherit;color:inherit}textarea{resize:vertical;min-height:80px}.full{width:100%;margin-top:16px}.phone{font-size:clamp(23px,4vw,34px);font-weight:800;text-decoration:none}.links{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.secondary{background:#eadbc3}.small{font-size:13px}.error{color:#9e3020}dialog{border:1px solid #d9c6a9;border-radius:24px;background:#fffaf2;color:#392719;max-width:min(440px,92vw);padding:24px}dialog::backdrop{background:#30201488}footer{color:#735c46;text-align:center} @media(max-width:680px){header,main,footer{padding:14px}.grid,.layout{grid-template-columns:1fr}nav{font-size:14px}.photo{height:155px}.panel,.body{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">◈ Армянский лаваш</div><nav><a href="#catalog">Каталог</a><a href="#order">Заказ</a><a href="#support">Контакты</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">Армянский лаваш</div><h1>Лаваш к вашему столу</h1><p>Круглый и квадратный лаваш. Любая упаковка — 50 ₽.</p><a class="btn" href="#catalog">Выбрать лаваш</a></section>
+<section id="catalog" class="section"><h2>Наш ассортимент</h2><div class="grid">
+<article class="card"><div class="photo">
+<!-- Чтобы добавить фото круглого лаваша, замените div ниже на img src="round.jpg" alt="Круглый лаваш" -->
+<div class="bread round" aria-hidden="true"></div></div><div class="body"><h3>Лаваш круглый</h3><p class="muted">4 листа в упаковке</p><div class="row"><span class="price">50 ₽</span><div class="stepper"><button data-i="0" data-d="-1" aria-label="Убрать круглую упаковку">−</button><output id="q0">0</output><button data-i="0" data-d="1" aria-label="Добавить круглую упаковку">+</button></div></div></div></article>
+<article class="card"><div class="photo">
+<!-- Чтобы добавить фото квадратного лаваша, замените div ниже на img src="square.jpg" alt="Квадратный лаваш" -->
+<div class="bread square" aria-hidden="true"></div></div><div class="body"><h3>Лаваш квадратный</h3><p class="muted">3 листа в упаковке</p><div class="row"><span class="price">50 ₽</span><div class="stepper"><button data-i="1" data-d="-1" aria-label="Убрать квадратную упаковку">−</button><output id="q1">0</output><button data-i="1" data-d="1" aria-label="Добавить квадратную упаковку">+</button></div></div></div></article>
+</div></section>
+<section id="order" class="section"><h2>Корзина и заказ</h2><div class="layout"><div class="panel"><div class="row"><span>Количество листов</span><strong id="sheets">0</strong></div><hr><div class="row"><span>Итого</span><strong id="total" class="price">0 ₽</strong></div><div id="notice" class="notice" role="status"></div><p class="muted small">Минимум для доставки — 100 листов. Стоимость доставки уточняется у владельца.</p></div>
+<form id="orderForm" class="panel"><h3>Данные заказа</h3><label for="name">Имя</label><input id="name" autocomplete="name" placeholder="Ваше имя"><label for="phone">Телефон *</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"><label for="address">Адрес или комментарий</label><textarea id="address" placeholder="Укажите адрес доставки"></textarea><button class="full" id="submitOrder" disabled>Оформить заказ</button><p class="small muted">После подтверждения заказ можно отправить владельцу в WhatsApp.</p></form></div></section>
+<section id="support" class="section"><h2>Связь с владельцем</h2><div class="panel"><a class="phone" href="tel:+79882024046">8 988 202 40 46</a><div class="links"><a class="btn" href="https://wa.me/79882024046" target="_blank" rel="noopener">WhatsApp</a>
+<!-- Замените ссылку ниже на адрес аккаунта владельца https://t.me/имя. Пока открывается выбор чата Telegram. -->
+<a class="btn secondary" href="https://t.me/share/url?url=&text=Здравствуйте" target="_blank" rel="noopener">Telegram</a></div>
+<form id="questionForm"><label for="question">Ваш вопрос</label><textarea id="question" required placeholder="Напишите вопрос о лаваше"></textarea><button class="full">Отправить вопрос в WhatsApp</button></form></div></section>
+</main><footer>© Армянский лаваш</footer>
+<dialog id="confirm"><h3>Проверьте заказ</h3><p id="summary" style="white-space:pre-line"></p><div class="links"><a id="send" class="btn" target="_blank" rel="noopener">Отправить в WhatsApp</a><button id="close" class="secondary" type="button">Закрыть</button></div><p class="small muted">Заказ будет передан после отправки сообщения в WhatsApp.</p></dialog>
+<script>
+const counts=[0,0], $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+function totals(){return {s:counts[0]*4+counts[1]*3,t:(counts[0]+counts[1])*50}}
+function render(){const {s,t}=totals();counts.forEach((v,i)=>$('q'+i).textContent=v);$('sheets').textContent=s;$('total').textContent=money(t);$('notice').className='notice'+(s>=100?' ok':'');$('notice').textContent=s>=100?'Минимальный объём доставки достигнут.':'До доставки не хватает '+(100-s)+' шт.';$('submitOrder').disabled=s<100}
+document.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{let i=Number(b.dataset.i);counts[i]=Math.max(0,counts[i]+Number(b.dataset.d));render()}));
+const phone=$('phone');
+function digits(){let d=phone.value.replace(/\D/g,'');if(d[0]==='7'||d[0]==='8')d=d.slice(1);return d.slice(0,10)}
+phone.addEventListener('input',()=>{let d=digits();phone.value=d?'+7'+(d.length?' ('+d.slice(0,3):'')+(d.length>3?') '+d.slice(3,6):'')+(d.length>6?'-'+d.slice(6,8):'')+(d.length>8?'-'+d.slice(8,10):''):'';phone.setCustomValidity('')});
+function wa(message){return 'https://wa.me/79882024046?text='+encodeURIComponent(message)}
+$('orderForm').addEventListener('submit',e=>{e.preventDefault();const {s,t}=totals();if(s<100)return;if(digits().length!==10){phone.setCustomValidity('Введите 10 цифр номера после +7.');phone.reportValidity();return}const msg='Заказ — Армянский лаваш\nКруглый: '+counts[0]+' уп.\nКвадратный: '+counts[1]+' уп.\nЛистов: '+s+'\nСумма: '+money(t)+'\nИмя: '+($('name').value||'—')+'\nТелефон: '+phone.value+'\nАдрес / комментарий: '+($('address').value||'—');$('summary').textContent=msg;$('send').href=wa(msg);$('confirm').showModal()});
+$('close').onclick=()=>$('confirm').close();
+$('questionForm').addEventListener('submit',e=>{e.preventDefault();const q=$('question').value.trim();if(q)window.open(wa('Здравствуйте! Вопрос о лаваше: '+q),'_blank','noopener')});
+render();
+</script>
+</body></html>
+
