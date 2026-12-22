@@ -22,7 +22,7 @@
 </div></section>
 <section id="order" class="section"><h2>Корзина и заказ</h2><div class="layout"><div class="panel"><div class="row"><span>Количество листов</span><strong id="sheets">0</strong></div><hr><div class="row"><span>Итого</span><strong id="total" class="price">0 ₽</strong></div><div id="notice" class="notice" role="status"></div><p class="muted small">Минимум для доставки — 100 листов. Стоимость доставки уточняется у владельца.</p></div>
 <form id="orderForm" class="panel"><h3>Данные заказа</h3><label for="name">Имя</label><input id="name" autocomplete="name" placeholder="Ваше имя"><label for="phone">Телефон *</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"><label for="address">Адрес или комментарий</label><textarea id="address" placeholder="Укажите адрес доставки"></textarea><button class="full" id="submitOrder" disabled>Оформить заказ</button><p class="small muted">После подтверждения заказ можно отправить владельцу в WhatsApp.</p></form></div></section>
-<section id="support" class="section"><h2>Связь с владельцем</h2><div class="panel"><a class="phone" href="tel:+79882024046">8 988 202 40 46</a><div class="links"><a class="btn" href="https://wa.me/79882024046" target="_blank" rel="noopener">WhatsApp</a>
+<section id="support" class="section"><h2>Связь с владельцем</h2><div class="panel"><a class="phone" href="tel:+79887953565">8 988 795 35 65</a><div class="links"><a class="btn" href="https://wa.me/79887953565" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 <form id="questionForm"><label for="question">Ваш вопрос</label><textarea id="question" placeholder="Напишите вопрос о лаваше"></textarea><button class="full">Отправить вопрос в WhatsApp</button></form></div></section>
 </main><footer>© Армянский лаваш</footer>
@@ -36,13 +36,14 @@ document.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>
 const phone=$('phone');
 function digits(){let d=phone.value.replace(/\D/g,'');if(d[0]==='7'||d[0]==='8')d=d.slice(1);return d.slice(0,10)}
 phone.addEventListener('input',()=>{let d=digits();phone.value=d?'+7'+(d.length?' ('+d.slice(0,3):'')+(d.length>3?') '+d.slice(3,6):'')+(d.length>6?'-'+d.slice(6,8):'')+(d.length>8?'-'+d.slice(8,10):''):'';phone.setCustomValidity('')});
-function wa(message){return 'https://wa.me/79882024046?text='+encodeURIComponent(message)}
+function wa(message){return 'https://wa.me/79887953565?text='+encodeURIComponent(message)}
 $('orderForm').addEventListener('submit',e=>{e.preventDefault();const {s,t}=totals();if(s<100)return;if(digits().length!==10){phone.setCustomValidity('Введите 10 цифр номера после +7.');phone.reportValidity();return}const msg='Заказ — Армянский лаваш\nКруглый: '+counts[0]+' уп.\nКвадратный: '+counts[1]+' уп.\nЛистов: '+s+'\nСумма: '+money(t)+'\nИмя: '+($('name').value||'—')+'\nТелефон: '+phone.value+'\nАдрес / комментарий: '+($('address').value||'—');$('summary').textContent=msg;$('send').href=wa(msg);$('confirm').showModal()});
 $('close').onclick=()=>$('confirm').close();
 $('questionForm').addEventListener('submit',e=>{e.preventDefault();const q=$('question').value.trim();if(q)window.open(wa('Здравствуйте! Вопрос о лаваше: '+q),'_blank','noopener')});
 render();
 </script>
 </body></html>
+
 
 
 
